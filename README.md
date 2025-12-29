@@ -31,8 +31,8 @@ OpenApp coder is a powerful, AI-driven web application builder designed to trans
 
 1. **Clone the Repository**:
    ```bash
-   git clone <repository-url>
-   cd Coder
+   git clone [<repository-url>](https://github.com/openappservices/OpenAppCoder.git)
+   cd OpenAppCoder
    ```
 
 2. **Pull the Gemma 3 Model**:
