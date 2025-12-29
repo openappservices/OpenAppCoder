@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gemma3-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: builder-backend
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./generated_apps:/app/generated_apps
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    ports:
+      - "3001:3001"
+    depends_on:
+      - ollama
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: builder-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  ollama_data:

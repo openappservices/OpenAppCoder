@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>EMI Calculator</h1>
+    <p>Enter your EMI details:</p>
+
+    <label for="principal">Principal:</label>
+    <input type="number" id="principal" name="principal">
+
+    <label for="rate">Rate:</label>
+    <input type="number" id="rate" name="rate">
+
+    <label for="term">Term:</label>
+    <input type="number" id="term" name="term">
+
+    <label for="interest">Interest:</label>
+    <input type="number" id="interest" name="interest">
+
+    <label for="loan">Loan Amount:</label>
+    <input type="number" id="loan" name="loan">
+
+    <button onclick="calculateEMI()">Calculate</button>
+
+    <p>EMI = <span id="EMI"></span></p>
+
+    <script src="script.js"></script>
+</body>
+</html>
